@@ -61,4 +61,15 @@ class ClusterResourceDiscoveryTest < Krane::TestCase
       assert(kinds.one? { |k| k.include?(expected_kind) })
     end
   end
+
+  def test_failed_api_path_is_retried_on_next_fetch
+    stub_raw_apis(success: true, expectation: :expects)
+    Krane::Kubectl.any_instance.expects(:run)
+      .with("get", "--raw", "/apis/batch/v1", attempts: 2, use_namespace: false)
+      .returns(["", "transient error", stub(success?: false)])
+    crd = Krane::ClusterResourceDiscovery.new(task_config: task_config, namespace_tags: [])
+
+    refute_includes(crd.prunable_resources(namespaced: true), "batch/v1/Job")
+    assert_includes(crd.prunable_resources(namespaced: true), "batch/v1/Job")
+  end
 end

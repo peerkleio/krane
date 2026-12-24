@@ -62,15 +62,16 @@ module Krane
       end
     end
 
+    # Failures are not cached so a later fetch_resources call retries the path.
     def fetch_api_path(path)
-      @api_path_cache[path] ||= begin
-        raw_json, err, st = kubectl.run("get", "--raw", path, attempts: 2, use_namespace: false)
-        if st.success?
-          JSON.parse(raw_json)
-        else
-          logger.warn("Error retrieving api path: #{err}")
-          {}
-        end
+      return @api_path_cache[path] if @api_path_cache.key?(path)
+
+      raw_json, err, st = kubectl.run("get", "--raw", path, attempts: 2, use_namespace: false)
+      if st.success?
+        @api_path_cache[path] = JSON.parse(raw_json)
+      else
+        logger.warn("Error retrieving api path: #{err}")
+        {}
       end
     end
 
