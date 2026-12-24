@@ -1,5 +1,5 @@
 ## next
-- Add `--api-resources-discovery` to `krane deploy` and `krane global-deploy` (`api_resources_discovery:` in the Ruby API) to discover cluster resources with one `kubectl api-resources` call instead of one request per API group version. Off by default.
+- Add `--api-resources-discovery` to `krane deploy` and `krane global-deploy` (`api_resources_discovery:` in the Ruby API) to discover cluster resources with one `kubectl api-resources` call instead of one request per API group version. Off by default; requires kubectl v1.34.0 or higher.
 - Run cluster resource discovery once per deploy instead of twice. `global_kinds` and the prune allowlist now share one `ClusterResourceDiscovery` owned by `TaskConfig`.
 - `--selector-as-filter` no longer crashes with `TypeError: no implicit conversion of nil into Hash` when a template has no labels. Such templates are skipped, like any other template that doesn't match the selector.
 

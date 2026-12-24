@@ -110,6 +110,19 @@ class ClusterResourceDiscoveryTest < Krane::TestCase
     assert_empty(global.grep(%r{/(Namespace|Node)\z}))
   end
 
+  def test_api_resources_discovery_keeps_the_same_kind_in_different_groups
+    rows = %w(a.example.com b.example.com).map do |group|
+      { "name" => "foos", "namespaced" => true, "group" => group, "version" => "v1", "kind" => "Foo",
+        "verbs" => %w(create delete get list patch update watch) }
+    end
+    Krane::Kubectl.any_instance.expects(:run)
+      .with("api-resources", output: "json", attempts: 5, use_namespace: false)
+      .returns([{ "resources" => rows }.to_json, "", stub(success?: true)])
+    crd = api_resources_cluster_resource_discovery
+    assert_equal(%w(a.example.com b.example.com), crd.fetch_resources(namespaced: true).map { |r| r["apigroup"] })
+    assert_equal(%w(a.example.com/v1/Foo b.example.com/v1/Foo), crd.prunable_resources(namespaced: true))
+  end
+
   def test_api_resources_discovery_failure
     stub_api_resources(success: false)
     assert_raises_message(Krane::FatalKubeAPIError, "Error retrieving api-resources: the server is currently") do

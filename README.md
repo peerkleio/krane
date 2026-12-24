@@ -124,7 +124,7 @@ resource to deploy.
 - `--no-verify-result`: Skip verification that workloads correctly deployed.
 - `--protected-namespaces=default kube-system kube-public`: Fail validation if a deploy is targeted at a protected namespace.
 - `--verbose-log-prefix`: Add [context][namespace] to the log prefix
-- `--api-resources-discovery`: Discover the cluster's resource types with a single `kubectl api-resources` call instead of one request per API group version. Unlike the default, only each API group's preferred version is reported, so prune allowlist entries use that version. If any API group fails discovery (for example an unavailable aggregated API), the deploy fails rather than skipping that group.
+- `--api-resources-discovery`: Discover the cluster's resource types with a single `kubectl api-resources` call instead of one request per API group version. Requires kubectl v1.34.0 or higher. Unlike the default, only each API group's preferred version is reported, so prune allowlist entries use that version. If any API group fails discovery (for example a NotFound group behind a proxy such as Rancher, or an unavailable aggregated API), the deploy fails, whereas the default mode warns and skips that group. Discovery reads only the `/api` and `/apis` paths, so unlike the default it does not need `get` on the non-resource URL `/`.
 
 
 > **NOTICE**: Deploy Secret resources at your own risk. Although we will fix any reported leak vectors with urgency, we cannot guarantee that sensitive information will never be logged.
@@ -455,7 +455,7 @@ Refer to `krane global-deploy help` for the authoritative set of options.
 - `--global-timeout=duration`: Raise a timeout error if it takes longer than _duration_ for any
 resource to deploy.
 - `--no-verify-result`: Skip verification that resources correctly deployed.
-- `--api-resources-discovery`: Discover the cluster's resource types with a single `kubectl api-resources` call instead of one request per API group version. Unlike the default, only each API group's preferred version is reported, so prune allowlist entries use that version. If any API group fails discovery (for example an unavailable aggregated API), the deploy fails rather than skipping that group.
+- `--api-resources-discovery`: Discover the cluster's resource types with a single `kubectl api-resources` call instead of one request per API group version. Requires kubectl v1.34.0 or higher. Unlike the default, only each API group's preferred version is reported, so prune allowlist entries use that version. If any API group fails discovery (for example a NotFound group behind a proxy such as Rancher, or an unavailable aggregated API), the deploy fails, whereas the default mode warns and skips that group. Discovery reads only the `/api` and `/apis` paths, so unlike the default it does not need `get` on the non-resource URL `/`.
 
 # krane restart
 
