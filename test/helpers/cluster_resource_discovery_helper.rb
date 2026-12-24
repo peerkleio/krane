@@ -5,6 +5,14 @@ module ClusterResourceDiscoveryHelper
     Krane::ClusterResourceDiscovery.new(task_config: task_config, namespace_tags: [])
   end
 
+  # Real `kubectl api-resources -o json` output for the same cluster as the `get --raw` fixtures
+  def stub_api_resources(success:)
+    Krane::Kubectl.any_instance.expects(:run)
+      .with("api-resources", output: "json", attempts: 5, use_namespace: false)
+      .returns([File.read(File.join(fixture_path('for_unit_tests'), "api_resources.json")),
+                success ? "" : "the server is currently unable to handle the request", stub(success?: success)])
+  end
+
   def api_raw_full_response
     File.read(File.join(fixture_path('for_unit_tests'), "api_raw.txt"))
   end

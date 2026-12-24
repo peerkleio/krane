@@ -28,6 +28,8 @@ module Krane
     end
 
     def fetch_resources(namespaced: false)
+      return fetch_api_resources(namespaced) if @task_config.api_resources_discovery
+
       responses = Concurrent::Hash.new
       Krane::Concurrency.split_across_threads(api_paths) do |path|
         responses[path] = fetch_api_path(path)["resources"] || []
@@ -72,6 +74,19 @@ module Krane
       else
         logger.warn("Error retrieving api path: #{err}")
         {}
+      end
+    end
+
+    # kubectl reports only each group's preferred version, and already omits subresources.
+    def fetch_api_resources(namespaced)
+      @api_resources ||= begin
+        raw_json, err, st = kubectl.run("api-resources", output: "json", attempts: 5, use_namespace: false)
+        raise FatalKubeAPIError, "Error retrieving api-resources: #{err}" unless st.success?
+
+        JSON.parse(raw_json)["resources"]
+      end
+      @api_resources.select { |r| r["namespaced"] == namespaced }.map do |r|
+        { "verbs" => r["verbs"], "kind" => r["kind"], "apigroup" => r["group"].to_s, "version" => r["version"] }
       end
     end
 

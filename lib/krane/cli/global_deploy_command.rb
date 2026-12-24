@@ -23,6 +23,9 @@ module Krane
         "prune" => { type: :boolean, desc: "Enable deletion of resources that match"\
                      " the provided selector and do not appear in the provided templates",
                      default: true },
+        "api-resources-discovery" => { type: :boolean, default: false,
+                                       desc: "Discover cluster resources with one `kubectl api-resources` call "\
+                                         "instead of one request per API group version" },
       }
 
       def self.from_options(context, options)
@@ -51,6 +54,7 @@ module Krane
             global_timeout: ::Krane::DurationParser.new(options["global-timeout"]).parse!.to_i,
             selector: selector,
             selector_as_filter: selector_as_filter,
+            api_resources_discovery: options["api-resources-discovery"],
           )
 
           deploy.run!(

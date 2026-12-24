@@ -1,0 +1,1049 @@
+{
+    "kind": "APIResourceList",
+    "apiVersion": "v1",
+    "groupVersion": "",
+    "resources": [
+        {
+            "name": "bindings",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Binding",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "componentstatuses",
+            "singularName": "",
+            "namespaced": false,
+            "version": "v1",
+            "kind": "ComponentStatus",
+            "verbs": [
+                "get",
+                "list"
+            ],
+            "shortNames": [
+                "cs"
+            ]
+        },
+        {
+            "name": "configmaps",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "ConfigMap",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "cm"
+            ],
+            "storageVersionHash": "qFsyl6wFWjQ="
+        },
+        {
+            "name": "endpoints",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Endpoints",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ep"
+            ],
+            "storageVersionHash": "fWeeMqaN/OA="
+        },
+        {
+            "name": "events",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Event",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ev"
+            ],
+            "storageVersionHash": "r2yiGXH7wu8="
+        },
+        {
+            "name": "limitranges",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "LimitRange",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "limits"
+            ],
+            "storageVersionHash": "EBKMFVe6cwo="
+        },
+        {
+            "name": "namespaces",
+            "singularName": "",
+            "namespaced": false,
+            "version": "v1",
+            "kind": "Namespace",
+            "verbs": [
+                "create",
+                "delete",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ns"
+            ],
+            "storageVersionHash": "Q3oi5N2YM8M="
+        },
+        {
+            "name": "nodes",
+            "singularName": "",
+            "namespaced": false,
+            "version": "v1",
+            "kind": "Node",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "no"
+            ],
+            "storageVersionHash": "XwShjMxG9Fs="
+        },
+        {
+            "name": "persistentvolumeclaims",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "PersistentVolumeClaim",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "pvc"
+            ],
+            "storageVersionHash": "QWTyNDq0dC4="
+        },
+        {
+            "name": "persistentvolumes",
+            "singularName": "",
+            "namespaced": false,
+            "version": "v1",
+            "kind": "PersistentVolume",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "pv"
+            ],
+            "storageVersionHash": "HN/zwEC+JgM="
+        },
+        {
+            "name": "pods",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Pod",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "po"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "xPOwRZ+Yhw8="
+        },
+        {
+            "name": "podtemplates",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "PodTemplate",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "LIXB2x4IFpk="
+        },
+        {
+            "name": "replicationcontrollers",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "ReplicationController",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "rc"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "Jond2If31h0="
+        },
+        {
+            "name": "resourcequotas",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "ResourceQuota",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "quota"
+            ],
+            "storageVersionHash": "8uhSgffRX6w="
+        },
+        {
+            "name": "secrets",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Secret",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "S6u1pOWzb84="
+        },
+        {
+            "name": "serviceaccounts",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "ServiceAccount",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "sa"
+            ],
+            "storageVersionHash": "pbx9ZvyFpBE="
+        },
+        {
+            "name": "services",
+            "singularName": "",
+            "namespaced": true,
+            "version": "v1",
+            "kind": "Service",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "svc"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "0/CO1lhkEBI="
+        },
+        {
+            "name": "mutatingwebhookconfigurations",
+            "singularName": "",
+            "namespaced": false,
+            "group": "admissionregistration.k8s.io",
+            "version": "v1",
+            "kind": "MutatingWebhookConfiguration",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "categories": [
+                "api-extensions"
+            ],
+            "storageVersionHash": "Sqi0GUgDaX0="
+        },
+        {
+            "name": "validatingwebhookconfigurations",
+            "singularName": "",
+            "namespaced": false,
+            "group": "admissionregistration.k8s.io",
+            "version": "v1",
+            "kind": "ValidatingWebhookConfiguration",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "categories": [
+                "api-extensions"
+            ],
+            "storageVersionHash": "B0wHjQmsGNk="
+        },
+        {
+            "name": "customresourcedefinitions",
+            "singularName": "",
+            "namespaced": false,
+            "group": "apiextensions.k8s.io",
+            "version": "v1",
+            "kind": "CustomResourceDefinition",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "crd",
+                "crds"
+            ],
+            "categories": [
+                "api-extensions"
+            ],
+            "storageVersionHash": "jfWCUB31mvA="
+        },
+        {
+            "name": "apiservices",
+            "singularName": "",
+            "namespaced": false,
+            "group": "apiregistration.k8s.io",
+            "version": "v1",
+            "kind": "APIService",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "categories": [
+                "api-extensions"
+            ],
+            "storageVersionHash": "InPBPD7+PqM="
+        },
+        {
+            "name": "controllerrevisions",
+            "singularName": "",
+            "namespaced": true,
+            "group": "apps",
+            "version": "v1",
+            "kind": "ControllerRevision",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "85nkx63pcBU="
+        },
+        {
+            "name": "daemonsets",
+            "singularName": "",
+            "namespaced": true,
+            "group": "apps",
+            "version": "v1",
+            "kind": "DaemonSet",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ds"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "dd7pWHUlMKQ="
+        },
+        {
+            "name": "deployments",
+            "singularName": "",
+            "namespaced": true,
+            "group": "apps",
+            "version": "v1",
+            "kind": "Deployment",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "deploy"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "8aSe+NMegvE="
+        },
+        {
+            "name": "replicasets",
+            "singularName": "",
+            "namespaced": true,
+            "group": "apps",
+            "version": "v1",
+            "kind": "ReplicaSet",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "rs"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "P1RzHs8/mWQ="
+        },
+        {
+            "name": "statefulsets",
+            "singularName": "",
+            "namespaced": true,
+            "group": "apps",
+            "version": "v1",
+            "kind": "StatefulSet",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "sts"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "H+vl74LkKdo="
+        },
+        {
+            "name": "tokenreviews",
+            "singularName": "",
+            "namespaced": false,
+            "group": "authentication.k8s.io",
+            "version": "v1",
+            "kind": "TokenReview",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "localsubjectaccessreviews",
+            "singularName": "",
+            "namespaced": true,
+            "group": "authorization.k8s.io",
+            "version": "v1",
+            "kind": "LocalSubjectAccessReview",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "selfsubjectaccessreviews",
+            "singularName": "",
+            "namespaced": false,
+            "group": "authorization.k8s.io",
+            "version": "v1",
+            "kind": "SelfSubjectAccessReview",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "selfsubjectrulesreviews",
+            "singularName": "",
+            "namespaced": false,
+            "group": "authorization.k8s.io",
+            "version": "v1",
+            "kind": "SelfSubjectRulesReview",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "subjectaccessreviews",
+            "singularName": "",
+            "namespaced": false,
+            "group": "authorization.k8s.io",
+            "version": "v1",
+            "kind": "SubjectAccessReview",
+            "verbs": [
+                "create"
+            ]
+        },
+        {
+            "name": "horizontalpodautoscalers",
+            "singularName": "",
+            "namespaced": true,
+            "group": "autoscaling",
+            "version": "v2",
+            "kind": "HorizontalPodAutoscaler",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "hpa"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "oQlkt7f5j/A="
+        },
+        {
+            "name": "cronjobs",
+            "singularName": "",
+            "namespaced": true,
+            "group": "batch",
+            "version": "v1",
+            "kind": "CronJob",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "cj"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "sd5LIXh4Fjs="
+        },
+        {
+            "name": "jobs",
+            "singularName": "",
+            "namespaced": true,
+            "group": "batch",
+            "version": "v1",
+            "kind": "Job",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "categories": [
+                "all"
+            ],
+            "storageVersionHash": "mudhfqk/qZY="
+        },
+        {
+            "name": "certificatesigningrequests",
+            "singularName": "",
+            "namespaced": false,
+            "group": "certificates.k8s.io",
+            "version": "v1",
+            "kind": "CertificateSigningRequest",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "csr"
+            ],
+            "storageVersionHash": "95fRKMXA+00="
+        },
+        {
+            "name": "leases",
+            "singularName": "",
+            "namespaced": true,
+            "group": "coordination.k8s.io",
+            "version": "v1",
+            "kind": "Lease",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "gqkMMb/YqFM="
+        },
+        {
+            "name": "events",
+            "singularName": "",
+            "namespaced": true,
+            "group": "events.k8s.io",
+            "version": "v1beta1",
+            "kind": "Event",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ev"
+            ],
+            "storageVersionHash": "r2yiGXH7wu8="
+        },
+        {
+            "name": "ingressclasses",
+            "singularName": "",
+            "namespaced": false,
+            "group": "networking.k8s.io",
+            "version": "v1",
+            "kind": "IngressClass",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "l/iqIbDgFyQ="
+        },
+        {
+            "name": "ingresses",
+            "singularName": "",
+            "namespaced": true,
+            "group": "networking.k8s.io",
+            "version": "v1",
+            "kind": "Ingress",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "ing"
+            ],
+            "storageVersionHash": "39NQlfNR+bo="
+        },
+        {
+            "name": "networkpolicies",
+            "singularName": "",
+            "namespaced": true,
+            "group": "networking.k8s.io",
+            "version": "v1",
+            "kind": "NetworkPolicy",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "netpol"
+            ],
+            "storageVersionHash": "YpfwF18m1G8="
+        },
+        {
+            "name": "runtimeclasses",
+            "singularName": "",
+            "namespaced": false,
+            "group": "node.k8s.io",
+            "version": "v1beta1",
+            "kind": "RuntimeClass",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "8nMHWqj34s0="
+        },
+        {
+            "name": "poddisruptionbudgets",
+            "singularName": "",
+            "namespaced": true,
+            "group": "policy",
+            "version": "v1",
+            "kind": "PodDisruptionBudget",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "pdb"
+            ],
+            "storageVersionHash": "6BGBu0kpHtk="
+        },
+        {
+            "name": "clusterrolebindings",
+            "singularName": "",
+            "namespaced": false,
+            "group": "rbac.authorization.k8s.io",
+            "version": "v1",
+            "kind": "ClusterRoleBinding",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "48tpQ8gZHFc="
+        },
+        {
+            "name": "clusterroles",
+            "singularName": "",
+            "namespaced": false,
+            "group": "rbac.authorization.k8s.io",
+            "version": "v1",
+            "kind": "ClusterRole",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "bYE5ZWDrJ44="
+        },
+        {
+            "name": "rolebindings",
+            "singularName": "",
+            "namespaced": true,
+            "group": "rbac.authorization.k8s.io",
+            "version": "v1",
+            "kind": "RoleBinding",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "eGsCzGH6b1g="
+        },
+        {
+            "name": "roles",
+            "singularName": "",
+            "namespaced": true,
+            "group": "rbac.authorization.k8s.io",
+            "version": "v1",
+            "kind": "Role",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "7FuwZcIIItM="
+        },
+        {
+            "name": "priorityclasses",
+            "singularName": "",
+            "namespaced": false,
+            "group": "scheduling.k8s.io",
+            "version": "v1",
+            "kind": "PriorityClass",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "pc"
+            ],
+            "storageVersionHash": "1QwjyaZjj3Y="
+        },
+        {
+            "name": "csidrivers",
+            "singularName": "",
+            "namespaced": false,
+            "group": "storage.k8s.io",
+            "version": "v1",
+            "kind": "CSIDriver",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "hL6j/rwBV5w="
+        },
+        {
+            "name": "csinodes",
+            "singularName": "",
+            "namespaced": false,
+            "group": "storage.k8s.io",
+            "version": "v1",
+            "kind": "CSINode",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "Pe62DkZtjuo="
+        },
+        {
+            "name": "csistoragecapacities",
+            "singularName": "",
+            "namespaced": true,
+            "group": "storage.k8s.io",
+            "version": "v1",
+            "kind": "CSIStorageCapacity",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "xeVl+2Ly1kE="
+        },
+        {
+            "name": "storageclasses",
+            "singularName": "",
+            "namespaced": false,
+            "group": "storage.k8s.io",
+            "version": "v1",
+            "kind": "StorageClass",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "shortNames": [
+                "sc"
+            ],
+            "storageVersionHash": "K+m6uJwbjGY="
+        },
+        {
+            "name": "volumeattachments",
+            "singularName": "",
+            "namespaced": false,
+            "group": "storage.k8s.io",
+            "version": "v1",
+            "kind": "VolumeAttachment",
+            "verbs": [
+                "create",
+                "delete",
+                "deletecollection",
+                "get",
+                "list",
+                "patch",
+                "update",
+                "watch"
+            ],
+            "storageVersionHash": "tJx/ezt6UDU="
+        }
+    ]
+}

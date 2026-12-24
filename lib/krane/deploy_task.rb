@@ -104,12 +104,14 @@ module Krane
     # @param protected_namespaces [Array<String>] Array of protected Kubernetes namespaces (defaults
     #   to Krane::DeployTask::PROTECTED_NAMESPACES)
     # @param render_erb [Boolean] Enable ERB rendering
+    # @param api_resources_discovery [Boolean] Discover cluster resources with one `kubectl api-resources` call
     def initialize(namespace:, context:, current_sha: nil, logger: nil, kubectl_instance: nil, bindings: {},
       global_timeout: nil, selector: nil, selector_as_filter: false, filenames: [], protected_namespaces: nil,
-      render_erb: false, kubeconfig: nil)
+      render_erb: false, kubeconfig: nil, api_resources_discovery: false)
       @logger = logger || Krane::FormattedLogger.build(namespace, context)
       @template_sets = TemplateSets.from_dirs_and_files(paths: filenames, logger: @logger, render_erb: render_erb)
-      @task_config = Krane::TaskConfig.new(context, namespace, @logger, kubeconfig)
+      @task_config = Krane::TaskConfig.new(context, namespace, @logger, kubeconfig,
+        api_resources_discovery: api_resources_discovery)
       @bindings = bindings
       @namespace = namespace
       @namespace_tags = []

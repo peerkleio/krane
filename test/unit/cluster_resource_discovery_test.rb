@@ -72,4 +72,55 @@ class ClusterResourceDiscoveryTest < Krane::TestCase
     refute_includes(crd.prunable_resources(namespaced: true), "batch/v1/Job")
     assert_includes(crd.prunable_resources(namespaced: true), "batch/v1/Job")
   end
+
+  def test_api_resources_discovery_maps_rows_like_the_raw_api_sweep
+    stub_api_resources(success: true)
+    crd = api_resources_cluster_resource_discovery
+    resources = crd.fetch_resources(namespaced: true)
+    assert_includes(resources, { "verbs" => %w(create delete deletecollection get list patch update watch),
+                                 "kind" => "ConfigMap", "apigroup" => "", "version" => "v1" })
+    assert_includes(resources, { "verbs" => %w(create delete deletecollection get list patch update watch),
+                                 "kind" => "Deployment", "apigroup" => "apps", "version" => "v1" })
+    refute_includes(crd.fetch_resources(namespaced: false).map { |r| r["kind"] }, "ConfigMap")
+  end
+
+  def test_api_resources_discovery_finds_the_same_group_kinds_as_the_raw_api_sweep
+    stub_api_resources(success: true)
+    api_resources = api_resources_cluster_resource_discovery
+    raw_apis = mocked_cluster_resource_discovery
+    group_kinds = ->(rows) { rows.map { |r| r.split("/").values_at(0, -1) }.sort }
+    [true, false].each do |namespaced|
+      assert_equal(raw_apis.fetch_resources(namespaced: namespaced).map { |r| r.values_at("apigroup", "kind") }.sort,
+        api_resources.fetch_resources(namespaced: namespaced).map { |r| r.values_at("apigroup", "kind") }.sort)
+      assert_equal(group_kinds.call(raw_apis.prunable_resources(namespaced: namespaced)),
+        group_kinds.call(api_resources.prunable_resources(namespaced: namespaced)))
+    end
+  end
+
+  def test_api_resources_discovery_prunable_resources_use_preferred_versions
+    stub_api_resources(success: true)
+    crd = api_resources_cluster_resource_discovery
+    namespaced = crd.prunable_resources(namespaced: true)
+    %w(/v1/ConfigMap apps/v1/Deployment autoscaling/v2/HorizontalPodAutoscaler).each do |gvk|
+      assert_includes(namespaced, gvk)
+    end
+    assert_empty(namespaced.grep(%r{/(ControllerRevision|Event)\z}))
+    global = crd.prunable_resources(namespaced: false)
+    assert_includes(global, "storage.k8s.io/v1/StorageClass")
+    assert_empty(global.grep(%r{/(Namespace|Node)\z}))
+  end
+
+  def test_api_resources_discovery_failure
+    stub_api_resources(success: false)
+    assert_raises_message(Krane::FatalKubeAPIError, "Error retrieving api-resources: the server is currently") do
+      api_resources_cluster_resource_discovery.fetch_resources
+    end
+  end
+
+  private
+
+  def api_resources_cluster_resource_discovery
+    config = Krane::TaskConfig.new(task_config.context, task_config.namespace, logger, api_resources_discovery: true)
+    Krane::ClusterResourceDiscovery.new(task_config: config, namespace_tags: [])
+  end
 end

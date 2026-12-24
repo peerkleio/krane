@@ -113,6 +113,11 @@ class GlobalDeployTest < Krane::TestCase
     krane_global_deploy!(flags: '--prune false')
   end
 
+  def test_deploy_passes_api_resources_discovery
+    set_krane_global_deploy_expectations!(new_args: { api_resources_discovery: true })
+    krane_global_deploy!(flags: '--api-resources-discovery')
+  end
+
   private
 
   def set_krane_global_deploy_expectations!(new_args: {}, run_args: {})
@@ -143,6 +148,7 @@ class GlobalDeployTest < Krane::TestCase
         global_timeout: 300,
         selector: 'name=web',
         selector_as_filter: false,
+        api_resources_discovery: false,
       }.merge(new_args),
       run_args: {
         verify_result: true,

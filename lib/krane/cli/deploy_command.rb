@@ -33,6 +33,9 @@ module Krane
                                   default: false },
         "verify-result" => { type: :boolean, default: true,
                              desc: "Verify workloads correctly deployed" },
+        "api-resources-discovery" => { type: :boolean, default: false,
+                                       desc: "Discover cluster resources with one `kubectl api-resources` call "\
+                                         "instead of one request per API group version" },
       }
 
       def self.from_options(namespace, context, options)
@@ -71,6 +74,7 @@ module Krane
             selector: selector,
             selector_as_filter: selector_as_filter,
             protected_namespaces: protected_namespaces,
+            api_resources_discovery: options["api-resources-discovery"],
           )
 
           deploy.run!(

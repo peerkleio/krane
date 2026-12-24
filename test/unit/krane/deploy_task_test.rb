@@ -49,4 +49,17 @@ class DeployTaskTest < Krane::TestCase
     assert_includes(task.task_config.global_kinds, "Node")
     assert_includes(task.prune_allowlist, "apps/v1/Deployment")
   end
+
+  def test_api_resources_discovery_makes_one_kubectl_call_per_deploy
+    stub_api_resources(success: true)
+    task = Krane::DeployTask.new(
+      namespace: "something",
+      context: KubeclientHelper::TEST_CONTEXT,
+      logger: logger,
+      filenames: ["unknown"],
+      api_resources_discovery: true,
+    )
+    assert_includes(task.task_config.global_kinds, "Node")
+    assert_includes(task.prune_allowlist, "apps/v1/Deployment")
+  end
 end

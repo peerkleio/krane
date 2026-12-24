@@ -35,11 +35,12 @@ module Krane
     # @param selector [Hash] Selector(s) parsed by Krane::LabelSelector (*required*)
     # @param selector_as_filter [Boolean] Allow selecting a subset of Kubernetes resource templates to deploy
     # @param filenames [Array<String>] An array of filenames and/or directories containing templates (*required*)
+    # @param api_resources_discovery [Boolean] Discover cluster resources with one `kubectl api-resources` call
     def initialize(context:, global_timeout: nil, selector: nil, selector_as_filter: false,
-      filenames: [], logger: nil, kubeconfig: nil)
+      filenames: [], logger: nil, kubeconfig: nil, api_resources_discovery: false)
       template_paths = filenames.map { |path| File.expand_path(path) }
 
-      @task_config = TaskConfig.new(context, nil, logger, kubeconfig)
+      @task_config = TaskConfig.new(context, nil, logger, kubeconfig, api_resources_discovery: api_resources_discovery)
       @template_sets = TemplateSets.from_dirs_and_files(paths: template_paths,
         logger: @task_config.logger, render_erb: false)
       @global_timeout = global_timeout

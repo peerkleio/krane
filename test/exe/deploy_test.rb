@@ -48,6 +48,11 @@ class DeployTest < Krane::TestCase
     krane_deploy!(flags: "--protected-namespaces=''")
   end
 
+  def test_deploy_passes_api_resources_discovery
+    set_krane_deploy_expectations(new_args: { api_resources_discovery: true })
+    krane_deploy!(flags: '--api-resources-discovery')
+  end
+
   def test_deploy_parses_std_in_alone
     Dir.mktmpdir do |tmp_path|
       $stdin.expects("read").returns("")
@@ -164,6 +169,7 @@ class DeployTest < Krane::TestCase
         selector: nil,
         selector_as_filter: false,
         protected_namespaces: ["default", "kube-system", "kube-public"],
+        api_resources_discovery: false,
       }.merge(new_args),
       run_args: {
         verify_result: true,

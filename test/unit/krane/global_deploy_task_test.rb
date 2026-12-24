@@ -25,4 +25,16 @@ class GlobalDeployTaskTest < Krane::TestCase
     assert_includes(task.global_kinds, "Node")
     assert_includes(task.send(:prune_allowlist), "storage.k8s.io/v1/StorageClass")
   end
+
+  def test_api_resources_discovery_makes_one_kubectl_call_per_deploy
+    stub_api_resources(success: true)
+    task = Krane::GlobalDeployTask.new(
+      context: KubeclientHelper::TEST_CONTEXT,
+      logger: logger,
+      filenames: ["unknown"],
+      api_resources_discovery: true,
+    )
+    assert_includes(task.global_kinds, "Node")
+    assert_includes(task.send(:prune_allowlist), "storage.k8s.io/v1/StorageClass")
+  end
 end

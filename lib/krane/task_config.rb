@@ -4,12 +4,13 @@ require 'krane/cluster_resource_discovery'
 
 module Krane
   class TaskConfig
-    attr_reader :context, :namespace, :logger, :kubeconfig
+    attr_reader :context, :namespace, :logger, :kubeconfig, :api_resources_discovery
 
-    def initialize(context, namespace, logger = nil, kubeconfig = nil)
+    def initialize(context, namespace, logger = nil, kubeconfig = nil, api_resources_discovery: false)
       @context = context
       @namespace = namespace
       @logger = logger || FormattedLogger.build(@namespace, @context)
+      @api_resources_discovery = api_resources_discovery
       @kubeconfig = kubeconfig || ENV['KUBECONFIG']
     end
 
