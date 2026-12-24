@@ -183,7 +183,7 @@ module Krane
     measure_method(:discover_resources)
 
     def cluster_resource_discoverer
-      @cluster_resource_discoverer ||= ClusterResourceDiscovery.new(task_config: @task_config)
+      @task_config.cluster_resource_discoverer
     end
 
     def statsd_tags

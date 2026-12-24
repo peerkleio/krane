@@ -78,7 +78,7 @@ module Krane
     end
 
     def prune_allowlist
-      cluster_resource_discoverer.prunable_resources(namespaced: true)
+      @task_config.cluster_resource_discoverer.prunable_resources(namespaced: true)
     end
 
     def server_version

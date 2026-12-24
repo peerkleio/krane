@@ -14,10 +14,11 @@ module Krane
     end
 
     def global_kinds
-      @global_kinds ||= begin
-        cluster_resource_discoverer = ClusterResourceDiscovery.new(task_config: self)
-        cluster_resource_discoverer.fetch_resources(namespaced: false).map { |g| g["kind"] }
-      end
+      @global_kinds ||= cluster_resource_discoverer.fetch_resources(namespaced: false).map { |g| g["kind"] }
+    end
+
+    def cluster_resource_discoverer
+      @cluster_resource_discoverer ||= ClusterResourceDiscovery.new(task_config: self)
     end
 
     def kubeclient_builder

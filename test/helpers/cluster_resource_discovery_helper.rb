@@ -14,19 +14,22 @@ module ClusterResourceDiscoveryHelper
     File.read(File.join(fixture_path('for_unit_tests'), "apis", file))
   end
 
-  def stub_raw_apis(success:)
+  # expectation: :expects asserts each `get --raw` call happens exactly once
+  def stub_raw_apis(success:, expectation: :stubs)
     Krane::Kubectl.any_instance.stubs(:run).with("config", "view", "--minify", "--output",
       "jsonpath={.clusters[*].cluster.server}", attempts: 5, use_namespace: false)
       .returns(["", "", stub(success?: success)])
 
     return unless success
 
-    Krane::Kubectl.any_instance.stubs(:run).with("get", "--raw", "/", attempts: 5, use_namespace: false)
+    Krane::Kubectl.any_instance.public_send(expectation, :run)
+      .with("get", "--raw", "/", attempts: 5, use_namespace: false)
       .returns([api_raw_full_response, "", stub(success?: success)])
 
     paths = JSON.parse(api_raw_full_response)['paths'].select { |p| %r{^\/api.*\/v.*$}.match(p) }
     paths.each do |path|
-      Krane::Kubectl.any_instance.stubs(:run).with("get", "--raw", path, attempts: 2, use_namespace: false)
+      Krane::Kubectl.any_instance.public_send(expectation, :run)
+        .with("get", "--raw", path, attempts: 2, use_namespace: false)
         .returns([apis_full_response(path), "", stub(success?: true)])
     end
   end

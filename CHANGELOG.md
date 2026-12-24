@@ -1,4 +1,5 @@
 ## next
+- Run cluster resource discovery once per deploy instead of twice. `global_kinds` and the prune allowlist now share one `ClusterResourceDiscovery` owned by `TaskConfig`.
 - `--selector-as-filter` no longer crashes with `TypeError: no implicit conversion of nil into Hash` when a template has no labels. Such templates are skipped, like any other template that doesn't match the selector.
 
 ## 3.9.2

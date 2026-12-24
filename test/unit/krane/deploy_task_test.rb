@@ -3,6 +3,7 @@ require 'test_helper'
 
 class DeployTaskTest < Krane::TestCase
   include EnvTestHelper
+  include ClusterResourceDiscoveryHelper
 
   def test_that_it_has_a_version_number
     refute_nil(::Krane::VERSION)
@@ -35,5 +36,17 @@ class DeployTaskTest < Krane::TestCase
     )
     assert_equal('/some/path.yml', task.task_config.kubeconfig)
     refute_nil(task.kubeclient_builder, "Expected kubeclient builder.")
+  end
+
+  def test_global_kinds_and_prune_allowlist_share_one_discovery_sweep
+    stub_raw_apis(success: true, expectation: :expects)
+    task = Krane::DeployTask.new(
+      namespace: "something",
+      context: KubeclientHelper::TEST_CONTEXT,
+      logger: logger,
+      filenames: ["unknown"],
+    )
+    assert_includes(task.task_config.global_kinds, "Node")
+    assert_includes(task.prune_allowlist, "apps/v1/Deployment")
   end
 end
